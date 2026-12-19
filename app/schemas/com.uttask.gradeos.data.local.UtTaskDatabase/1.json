@@ -1,0 +1,435 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "28e054c70e3614604dfe030946fb3b8d",
+    "entities": [
+      {
+        "tableName": "semesters",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `nama_semester` TEXT NOT NULL, `is_active` INTEGER NOT NULL, `created_at_epoch_ms` INTEGER NOT NULL, `updated_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "namaSemester",
+            "columnName": "nama_semester",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isActive",
+            "columnName": "is_active",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "created_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updated_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_semesters_is_active_created_at_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "is_active",
+              "created_at_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_semesters_is_active_created_at_epoch_ms` ON `${TABLE_NAME}` (`is_active`, `created_at_epoch_ms`)"
+          }
+        ]
+      },
+      {
+        "tableName": "courses",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `semester_id` TEXT NOT NULL, `kode_mk` TEXT NOT NULL, `nama_mk` TEXT NOT NULL, `sks` INTEGER NOT NULL, `skema` TEXT NOT NULL, `tanggal_mulai_sesi1` TEXT NOT NULL, `nama_tutor` TEXT, `link_elearning` TEXT, `link_drive` TEXT, `simulasi_uas` REAL NOT NULL, `is_generated` INTEGER NOT NULL, `created_at_epoch_ms` INTEGER NOT NULL, `updated_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`semester_id`) REFERENCES `semesters`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "semesterId",
+            "columnName": "semester_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kodeMk",
+            "columnName": "kode_mk",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "namaMk",
+            "columnName": "nama_mk",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sks",
+            "columnName": "sks",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "skema",
+            "columnName": "skema",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tanggalMulaiSesi1",
+            "columnName": "tanggal_mulai_sesi1",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "namaTutor",
+            "columnName": "nama_tutor",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "linkElearning",
+            "columnName": "link_elearning",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "linkDrive",
+            "columnName": "link_drive",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "simulasiUas",
+            "columnName": "simulasi_uas",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isGenerated",
+            "columnName": "is_generated",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "created_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updated_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_courses_semester_id",
+            "unique": false,
+            "columnNames": [
+              "semester_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_courses_semester_id` ON `${TABLE_NAME}` (`semester_id`)"
+          },
+          {
+            "name": "index_courses_semester_id_kode_mk",
+            "unique": true,
+            "columnNames": [
+              "semester_id",
+              "kode_mk"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_courses_semester_id_kode_mk` ON `${TABLE_NAME}` (`semester_id`, `kode_mk`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "semesters",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "semester_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "course_activities",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `course_id` TEXT NOT NULL, `activity_code` TEXT NOT NULL, `sesi_ke` INTEGER NOT NULL, `tahap_label` TEXT NOT NULL, `topik_modul` TEXT NOT NULL, `kategori` TEXT NOT NULL, `deskripsi_checklist` TEXT, `deadline_epoch_ms` INTEGER, `status` TEXT NOT NULL, `skor` REAL, `link_jawaban` TEXT, `catatan_tutor` TEXT, `is_calendar_eligible` INTEGER NOT NULL, `calendar_sync_status` TEXT NOT NULL, `last_synced_at_epoch_ms` INTEGER, `created_at_epoch_ms` INTEGER NOT NULL, `updated_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`course_id`) REFERENCES `courses`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "courseId",
+            "columnName": "course_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activityCode",
+            "columnName": "activity_code",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sesiKe",
+            "columnName": "sesi_ke",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tahapLabel",
+            "columnName": "tahap_label",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "topikModul",
+            "columnName": "topik_modul",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kategori",
+            "columnName": "kategori",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deskripsiChecklist",
+            "columnName": "deskripsi_checklist",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deadlineEpochMs",
+            "columnName": "deadline_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "skor",
+            "columnName": "skor",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "linkJawaban",
+            "columnName": "link_jawaban",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "catatanTutor",
+            "columnName": "catatan_tutor",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isCalendarEligible",
+            "columnName": "is_calendar_eligible",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "calendarSyncStatus",
+            "columnName": "calendar_sync_status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastSyncedAtEpochMs",
+            "columnName": "last_synced_at_epoch_ms",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "created_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAtEpochMs",
+            "columnName": "updated_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_course_activities_course_id",
+            "unique": false,
+            "columnNames": [
+              "course_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_course_activities_course_id` ON `${TABLE_NAME}` (`course_id`)"
+          },
+          {
+            "name": "index_course_activities_course_id_activity_code",
+            "unique": true,
+            "columnNames": [
+              "course_id",
+              "activity_code"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_course_activities_course_id_activity_code` ON `${TABLE_NAME}` (`course_id`, `activity_code`)"
+          },
+          {
+            "name": "index_course_activities_course_id_is_calendar_eligible_status",
+            "unique": false,
+            "columnNames": [
+              "course_id",
+              "is_calendar_eligible",
+              "status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_course_activities_course_id_is_calendar_eligible_status` ON `${TABLE_NAME}` (`course_id`, `is_calendar_eligible`, `status`)"
+          },
+          {
+            "name": "index_course_activities_deadline_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "deadline_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_course_activities_deadline_epoch_ms` ON `${TABLE_NAME}` (`deadline_epoch_ms`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "courses",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "course_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "calendar_sync_logs",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `activity_id` TEXT NOT NULL, `action` TEXT NOT NULL, `provider` TEXT NOT NULL, `status_code` INTEGER NOT NULL, `message` TEXT, `created_at_epoch_ms` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activityId",
+            "columnName": "activity_id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "action",
+            "columnName": "action",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "provider",
+            "columnName": "provider",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "statusCode",
+            "columnName": "status_code",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "message",
+            "columnName": "message",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtEpochMs",
+            "columnName": "created_at_epoch_ms",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_calendar_sync_logs_created_at_epoch_ms",
+            "unique": false,
+            "columnNames": [
+              "created_at_epoch_ms"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_calendar_sync_logs_created_at_epoch_ms` ON `${TABLE_NAME}` (`created_at_epoch_ms`)"
+          },
+          {
+            "name": "index_calendar_sync_logs_activity_id",
+            "unique": false,
+            "columnNames": [
+              "activity_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_calendar_sync_logs_activity_id` ON `${TABLE_NAME}` (`activity_id`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '28e054c70e3614604dfe030946fb3b8d')"
+    ]
+  }
+}

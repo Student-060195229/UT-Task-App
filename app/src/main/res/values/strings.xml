@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UT Task App</string>
+    <string name="app_title_full">UT Task &amp; Grade OS</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_courses">Kuliah</string>
+    <string name="nav_tracker">Tracker</string>
+    <string name="nav_profile">Profil</string>
+    <string name="cd_manage_semesters">Kelola semester</string>
+    <string name="cd_add_course">Tambah mata kuliah</string>
+    <string name="cd_mark_done">Tandai selesai</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_open_elearning">Buka E-Learning UT</string>
+    <string name="cd_open_drive">Buka Google Drive</string>
+    <string name="cd_export_ics">Ekspor file kalender .ics</string>
+</resources>
