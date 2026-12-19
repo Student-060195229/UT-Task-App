@@ -1,4 +1,4 @@
-# UT Task App (UT Task & Grade OS)
+# UT Task App
 
 Aplikasi Android native (**Kotlin + Jetpack Compose + Material 3**) untuk manajemen jadwal sesi mingguan, pelacakan tugas per mata kuliah, kalkulator prediksi Nilai Akhir resmi Universitas Terbuka (Non-SIPAS), dan ekspor pengingat kalender `.ics` / Google Calendar.
 
