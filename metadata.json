@@ -1,0 +1,8 @@
+{
+  "name": "UT Task App",
+  "description": "Sistem manajemen jadwal sesi mingguan, pelacakan tugas per mata kuliah, kalkulator prediksi Nilai Akhir resmi Universitas Terbuka (Non-SIPAS), dan sinkronisasi pengingat Google Calendar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
